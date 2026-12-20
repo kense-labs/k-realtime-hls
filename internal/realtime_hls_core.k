@@ -1,4 +1,4 @@
-namespace core;
+namespace realtime_hls_core;
 import std;
 
 fn starts_with(s: const u8[:], p: const u8[:]) -> bool {

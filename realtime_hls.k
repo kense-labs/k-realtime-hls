@@ -1,6 +1,6 @@
 namespace realtime_hls;
 import std;
-import .internal.core;
+import .internal.realtime_hls_core;
 
 struct HlsPlaylist {
     ok:              bool = false,
@@ -20,7 +20,7 @@ fn hls_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn parse_playlist(m3u8: const u8[:]) -> HlsPlaylist {
-    if m3u8.len < 7 || !core::starts_with(m3u8, "#EXTM3U") {
+    if m3u8.len < 7 || !realtime_hls_core::starts_with(m3u8, "#EXTM3U") {
         return HlsPlaylist { ok: false, rc: 1, .. };
     }
     var target_dur: i64 = 0;
@@ -34,13 +34,13 @@ fn parse_playlist(m3u8: const u8[:]) -> HlsPlaylist {
             var end = i;
             if end > start && m3u8[end - 1] == 13 { end -= 1; }
             let line = m3u8[start..end];
-            if core::starts_with(line, "#EXT-X-TARGETDURATION:") {
-                let td = core::parse_int_prefix(line[22..]);
+            if realtime_hls_core::starts_with(line, "#EXT-X-TARGETDURATION:") {
+                let td = realtime_hls_core::parse_int_prefix(line[22..]);
                 if td <= 0 { return HlsPlaylist { ok: false, rc: 2, .. }; }
                 target_dur = td;
-            } else if core::starts_with(line, "#EXTINF:") {
+            } else if realtime_hls_core::starts_with(line, "#EXTINF:") {
                 if target_dur <= 0 { return HlsPlaylist { ok: false, rc: 2, .. }; }
-                let seg_dur = core::parse_int_prefix(line[8..]);
+                let seg_dur = realtime_hls_core::parse_int_prefix(line[8..]);
                 if seg_dur <= 0 || seg_dur > target_dur {
                     return HlsPlaylist { ok: false, rc: 3, target_duration: target_dur, .. };
                 }
