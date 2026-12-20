@@ -1,6 +1,6 @@
 # k-realtime-hls
 
-K0553 · 播放列表 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0553 · 播放列表 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 8216 HLS M3U8 播放列表解析：校验 #EXTM3U 头与 TARGETDURATION、确保每片 #EXTINF 时长不超目标上限并识别 VOD/Live。
 
@@ -11,7 +11,7 @@ RFC 8216 HLS M3U8 播放列表解析：校验 #EXTM3U 头与 TARGETDURATION、�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import realtime_hls;`：
 
 ```sh
-k add kense-labs/k-realtime-hls --version "^0.1.0"
+k add kense-labs/k-realtime-hls --version "^0.1.1"
 k lock
 k audit
 ```

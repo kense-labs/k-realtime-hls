@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `4eb0f0e3e079cd34cb3aedfcfcd717574f0659f2`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `c34e712aad45ebb23d79cf36c852a5f13ee77392`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 8216 HLS M3U8 播放列表解析：校验 #EXTM3U 头与 TARGETDURATION、确保每片 #EXTINF 时长不超目标上限并识别 VOD/Live。
 - [独立判据及枚举](model.k) 生成 6 个观察值，期望为真的有 2 个，为假的有 4 个。
 - 输入边界为合法 VOD/Live 播放列表、缺失 #EXTM3U、缺失 TARGETDURATION 及分片超长边界组合。
