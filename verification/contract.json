@@ -1,0 +1,8 @@
+{
+  "scope": "RFC 8216 HLS M3U8 播放列表解析：校验 #EXTM3U 头与 TARGETDURATION、确保每片 #EXTINF 时长不超目标上限并识别 VOD/Live。",
+  "domain": "合法 VOD/Live 播放列表、缺失 #EXTM3U、缺失 TARGETDURATION 及分片超长边界组合。",
+  "mutant": [
+    "seg_dur > target_dur",
+    "seg_dur >= target_dur"
+  ]
+}
