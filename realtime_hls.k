@@ -33,14 +33,14 @@ fn parse_playlist(m3u8: const u8[:]) -> HlsPlaylist {
         if i == m3u8.len || m3u8[i] == 10 {
             var end = i;
             if end > start && m3u8[end - 1] == 13 { end -= 1; }
-            let line = m3u8[start..end];
+            let line = realtime_hls_core::_k_sub(m3u8[..], start, end);
             if realtime_hls_core::starts_with(line, "#EXT-X-TARGETDURATION:") {
-                let td = realtime_hls_core::parse_int_prefix(line[22..]);
+                let td = realtime_hls_core::parse_int_prefix(realtime_hls_core::_k_sub(line, 22, line.len));
                 if td <= 0 { return HlsPlaylist { ok: false, rc: 2, .. }; }
                 target_dur = td;
             } else if realtime_hls_core::starts_with(line, "#EXTINF:") {
                 if target_dur <= 0 { return HlsPlaylist { ok: false, rc: 2, .. }; }
-                let seg_dur = realtime_hls_core::parse_int_prefix(line[8..]);
+                let seg_dur = realtime_hls_core::parse_int_prefix(realtime_hls_core::_k_sub(line, 8, line.len));
                 if seg_dur <= 0 || seg_dur > target_dur {
                     return HlsPlaylist { ok: false, rc: 3, target_duration: target_dur, .. };
                 }
